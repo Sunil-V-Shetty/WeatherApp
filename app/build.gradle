@@ -1,0 +1,45 @@
+import com.sunilvshetty.weatherapp.buildconfig.Config
+import com.sunilvshetty.weatherapp.buildconfig.DependencyExtension
+import com.sunilvshetty.weatherapp.buildconfig.Plugins
+
+apply plugin: Plugins.androidApplication
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def weatherApiKey = localProperties.getProperty('WEATHER_API_KEY')?.trim()
+if (!weatherApiKey) {
+    weatherApiKey = providers.gradleProperty('WEATHER_API_KEY')
+            .orElse(providers.environmentVariable('WEATHER_API_KEY'))
+            .getOrElse('')
+}
+def quotedWeatherApiKey = '"' + weatherApiKey.replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+android {
+    namespace = Config.namespace
+    compileSdk = Config.compileSdk
+
+    defaultConfig {
+        applicationId = Config.applicationId
+        minSdk = Config.minSdk
+        targetSdk = Config.targetSdk
+        versionCode = Config.versionCode
+        versionName = Config.versionName
+        buildConfigField('String', 'WEATHER_API_KEY', quotedWeatherApiKey)
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            proguardFiles(getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro')
+        }
+    }
+}
+
+DependencyExtension.addWeatherAppDependencies(dependencies)

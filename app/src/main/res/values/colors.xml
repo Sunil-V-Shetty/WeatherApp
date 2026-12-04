@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#122259</color>
+    <color name="colorPrimaryDark">#122259</color>
+    <color name="colorAccent">#FFC857</color>
+    <color name="splashBackground">#122259</color>
+    <color name="weatherBackgroundTop">#9561A1</color>
+    <color name="weatherCardBackground">#3CF1EBF1</color>
+    <color name="weatherWhite">#FFFFFF</color>
+</resources>

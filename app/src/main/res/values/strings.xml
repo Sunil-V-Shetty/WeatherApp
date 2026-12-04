@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Weather</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="temperature">%1$s°C</string>
+    <string name="minimum_temperature">Min %1$s°C</string>
+    <string name="maximum_temperature">Max %1$s°C</string>
+    <string name="weather_error">Couldn’t load weather. Check your connection and try again.</string>
+    <string name="missing_api_key">Add WEATHER_API_KEY to local.properties, then try again.</string>
+    <string name="retry">Try again</string>
+    <string name="location_placeholder">Loading location</string>
+    <string name="updated_placeholder">Waiting for current conditions</string>
+    <string name="condition_placeholder">Weather conditions</string>
+    <string name="temperature_placeholder">—°C</string>
+    <string name="minimum_placeholder">Min —°C</string>
+    <string name="maximum_placeholder">Max —°C</string>
+    <string name="time_placeholder">--:--</string>
+    <string name="sunrise_label">Sunrise</string>
+    <string name="sunset_label">Sunset</string>
+    <string name="wind_label">Wind</string>
+    <string name="pressure_label">Pressure</string>
+    <string name="humidity_label">Humidity</string>
+    <string name="creator_label">Created by</string>
+    <string name="creator_name">Sunil V</string>
+</resources>

@@ -1,0 +1,16 @@
+import com.sunilvshetty.weatherapp.buildconfig.Dependencies
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath(Dependencies.androidGradlePlugin)
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete layout.buildDirectory
+}
